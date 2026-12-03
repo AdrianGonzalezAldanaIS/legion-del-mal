@@ -2,8 +2,9 @@ name: 🤖 Bienvenida de Brainiac
 
 # Se ejecuta apenas alguien crea un issue
 on:
-  issues:
-    types: [opened]
+  # issues:
+  #   types: [opened]
+  workflow_dispatch:
 
 # Permiso mínimo necesario para comentar en el issue
 permissions:
@@ -36,3 +37,22 @@ jobs:
               issue_number: context.payload.issue.number,
               body: cuerpo
             });
+
+      - name: Enviar correo de aviso
+        uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          from: Brainiac <${{ secrets.MAIL_USERNAME }}>
+          to: fernando@google.com
+          subject: "🧠 Nuevo issue #${{ github.event.issue.number }} en ${{ github.repository }}"
+          body: |
+            Se ha creado un nuevo issue y está siendo revisado por Brainiac.
+
+            Autor: ${{ github.event.issue.user.login }}
+            Issue: #${{ github.event.issue.number }}
+            Título: ${{ github.event.issue.title }}
+            Enlace: ${{ github.event.issue.html_url }}
