@@ -4,6 +4,7 @@ name: 🤖 Bienvenida de Brainiac
 on:
   # issues:
   #   types: [opened]
+  # Remover esto para cuando lo tengan listo para prod
   workflow_dispatch:
 
 # Permiso mínimo necesario para comentar en el issue
